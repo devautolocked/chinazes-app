@@ -9,234 +9,516 @@
         * {
             box-sizing: border-box;
             user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
             -webkit-tap-highlight-color: transparent;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
         body {
             margin: 0;
             padding: 0;
-            background: linear-gradient(180deg, #2b5876 0%, #4e4376 100%);
-            color: white;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #87CEEB;
+            color: #fff;
+        }
+
+        /* --- ФОН ДЕРЕВНИ --- */
+        .village-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            background: linear-gradient(180deg, #4facfe 0%, #00f2fe 55%, #76b852 55%, #4b7926 100%);
+            overflow: hidden;
+        }
+        .sun {
+            position: absolute;
+            top: 60px; right: 30px;
+            width: 65px; height: 65px;
+            background: #ffe259;
+            border-radius: 50%;
+            box-shadow: 0 0 40px #ffa751;
+        }
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50px;
+            animation: moveClouds 25s linear infinite;
+        }
+        .cloud::after, .cloud::before {
+            content: ''; position: absolute; background: inherit; border-radius: 50%;
+        }
+        .c1 { width: 100px; height: 35px; top: 80px; left: -120px; }
+        .c1::before { width: 45px; height: 45px; top: -20px; left: 15px; }
+        .c1::after { width: 35px; height: 35px; top: -15px; left: 50px; }
+        
+        .c2 { width: 80px; height: 28px; top: 140px; left: -100px; animation-duration: 35s; animation-delay: 5s; }
+        .c2::before { width: 35px; height: 35px; top: -15px; left: 12px; }
+
+        @keyframes moveClouds {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 250px)); }
+        }
+
+        /* Постройки на фоне */
+        .hill {
+            position: absolute;
+            bottom: 22%; left: -10%;
+            width: 120%; height: 28%;
+            background: #6ab04c;
+            border-radius: 50% 50% 0 0;
+        }
+        .house {
+            position: absolute;
+            bottom: 43%; left: 12%;
+            font-size: 75px;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+        }
+        .tree {
+            position: absolute;
+            bottom: 44%; right: 10%;
+            font-size: 70px;
+        }
+        .fence {
+            position: absolute;
+            bottom: 41%; left: 0;
+            width: 100%;
+            font-size: 26px;
+            letter-spacing: -4px;
+            white-space: nowrap;
+            opacity: 0.9;
+        }
+        /* Разблокируемые объекты на фоне */
+        .bg-item {
+            position: absolute;
+            font-size: 55px;
+            display: none;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.4));
+            animation: popIn 0.5s ease;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        #bg-banya { bottom: 43%; right: 26%; }
+        #bg-tractor { bottom: 32%; left: 8%; font-size: 60px; }
+        #bg-pool { bottom: 30%; right: 10%; font-size: 55px; }
+
+        /* --- ИНТЕРФЕЙС --- */
+        .top-bar {
+            position: relative;
+            z-index: 10;
+            padding: 12px 16px;
+            background: rgba(20, 30, 15, 0.65);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255,255,255,0.15);
+        }
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 15px;
+        }
+        .income-pill {
+            background: linear-gradient(90deg, #f12711, #f5af19);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 13px;
+            box-shadow: 0 2px 10px rgba(245, 175, 25, 0.4);
+        }
+
+        /* Счетчик */
+        .score-box {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .score-label {
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: rgba(0,0,0,0.4);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            letter-spacing: 1px;
+        }
+        .score-num {
+            font-size: 52px;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 4px 0 #2d4a18, 0 8px 15px rgba(0,0,0,0.5);
+            margin-top: 4px;
+        }
+
+        /* ЗОНА ТАПА (МАНГАЛ) */
+        .tap-area {
+            position: relative;
+            z-index: 10;
+            flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            height: 100vh;
-            overflow: hidden;
+            justify-content: center;
         }
-        .header {
-            width: 100%;
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(0, 0, 0, 0.25);
-        }
-        .user-info {
-            font-weight: bold;
-            font-size: 16px;
-        }
-        .passive-income {
-            background: #ff9800;
-            color: #000;
-            padding: 5px 10px;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 12px;
-        }
-        .score-container {
-            text-align: center;
-            margin-top: 20px;
-        }
-        .score-title {
-            font-size: 14px;
-            opacity: 0.8;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .score-value {
-            font-size: 48px;
-            font-weight: 900;
-            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
-        }
-        .tap-zone {
-            position: relative;
-            width: 240px;
-            height: 240px;
+        .mangal-btn {
+            width: 210px;
+            height: 210px;
             border-radius: 50%;
-            background: radial-gradient(circle, #ffeb3b 0%, #ff9800 100%);
-            box-shadow: 0 10px 30px rgba(255, 152, 0, 0.5), inset 0 -8px 0 rgba(0,0,0,0.2);
+            background: radial-gradient(circle, rgba(255,220,100,0.95) 0%, rgba(255,140,0,0.85) 100%);
+            border: 6px solid #fff;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.4), inset 0 -8px 0 rgba(0,0,0,0.2);
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: transform 0.08s ease;
+            transition: transform 0.06s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            touch-action: manipulation;
         }
-        .tap-zone:active {
-            transform: scale(0.93);
+        .mangal-btn.pressed {
+            transform: scale(0.91);
         }
-        .tap-emoji {
-            font-size: 110px;
+        .mangal-emoji {
+            font-size: 95px;
+            line-height: 1;
             pointer-events: none;
         }
-        .floating-text {
-            position: absolute;
-            font-size: 28px;
+        .tap-hint {
+            font-size: 12px;
             font-weight: 900;
-            color: #fff;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            color: #5a2800;
+            margin-top: 5px;
+            text-transform: uppercase;
             pointer-events: none;
-            animation: floatUp 0.8s ease-out forwards;
         }
-        @keyframes floatUp {
-            0% { opacity: 1; transform: translateY(0) scale(1); }
-            100% { opacity: 0; transform: translateY(-90px) scale(1.3); }
+
+        /* Вылетающие цифры */
+        .fly-num {
+            position: fixed;
+            font-size: 30px;
+            font-weight: 900;
+            color: #ffe259;
+            text-shadow: 0 2px 0 #000, 0 4px 10px rgba(0,0,0,0.6);
+            pointer-events: none;
+            z-index: 100;
+            animation: flyUp 0.75s ease-out forwards;
         }
-        .footer {
-            width: 100%;
-            padding: 20px;
-            background: rgba(0, 0, 0, 0.3);
-            border-top-left-radius: 25px;
-            border-top-right-radius: 25px;
+        @keyframes flyUp {
+            0% { opacity: 1; transform: translateY(0) scale(0.8); }
+            50% { transform: translateY(-50px) scale(1.2); }
+            100% { opacity: 0; transform: translateY(-100px) scale(1); }
         }
-        .energy-bar-bg {
-            width: 100%;
-            height: 16px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 15px;
+
+        /* НИЖНЯЯ ПАНЕЛЬ */
+        .bottom-panel {
+            position: relative;
+            z-index: 10;
+            background: rgba(25, 35, 20, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 15px 18px 22px;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            border-top: 2px solid rgba(255,255,255,0.2);
         }
-        .energy-bar-fill {
-            height: 100%;
-            width: 100%;
-            background: linear-gradient(90deg, #00f260, #0575e6);
-            transition: width 0.2s ease;
-        }
-        .energy-text {
+        .energy-header {
             display: flex;
             justify-content: space-between;
             font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 5px;
+            font-weight: 800;
+            margin-bottom: 6px;
         }
-        .nav-buttons {
+        .energy-track {
+            width: 100%;
+            height: 16px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .energy-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            transition: width 0.15s ease;
+        }
+        .menu-row {
             display: flex;
             gap: 10px;
         }
-        .btn {
+        .nav-btn {
             flex: 1;
-            padding: 12px;
+            padding: 13px;
             border: none;
-            border-radius: 14px;
-            background: rgba(255,255,255,0.15);
-            color: white;
-            font-weight: bold;
-            font-size: 14px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 900;
+            color: #fff;
             cursor: pointer;
+            background: linear-gradient(180deg, #56ab2f 0%, #3b7d1e 100%);
+            box-shadow: 0 4px 0 #265412;
+            transition: transform 0.1s;
         }
-    </style>
-</head>
-<body>
-
-    <div class="header">
-        <div class="user-info" id="username">Хуторянин</div>
-        <div class="passive-income">+<span id="passive-rate">0</span> / сек</div>
-    </div>
-
-    <div class="score-container">
-        <div class="score-title">Уровень Чиназеса</div>
-        <div class="score-value" id="score">0</div>
-    </div>
-
-    <div class="tap-zone" id="tap-btn">
-        <div class="tap-emoji">🍖</div>
-    </div>
-
-    <div class="footer">
-        <div class="energy-text">
-            <span>⚡ Силы (Квас)</span>
-            <span><span id="energy">100</span> / <span id="max-energy">100</span></span>
-        </div>
-        <div class="energy-bar-bg">
-            <div class="energy-bar-fill" id="energy-fill"></div>
-        </div>
-        <div class="nav-buttons">
-            <button class="btn" onclick="alert('Магазин добавим на Этапе 2!')">🚜 Хутор</button>
-            <button class="btn" onclick="alert('Сельсовет добавим на Этапе 3!')">💍 Сельсовет</button>
-        </div>
-    </div>
-
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand(); // Разворачиваем на весь экран
-        tg.ready();
-
-        // Получаем имя из Telegram
-        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-            document.getElementById('username').innerText = tg.initDataUnsafe.user.first_name;
+        .nav-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #265412;
+        }
+        .nav-btn.secondary {
+            background: linear-gradient(180deg, #ff8008 0%, #cc5800 100%);
+            box-shadow: 0 4px 0 #8a3b00;
         }
 
-        // Состояние игры (пока храним в памяти браузера)
-        let state = {
-            score: Number(localStorage.getItem('chinazes_score')) || 0,
-            energy: 100,
-            maxEnergy: 100,
-            tapPower: 1,
-            passiveIncome: 0
-        };
-
-        const scoreEl = document.getElementById('score');
-        const energyEl = document.getElementById('energy');
-        const energyFillEl = document.getElementById('energy-fill');
-        const tapBtn = document.getElementById('tap-btn');
-
-        function updateUI() {
-            scoreEl.innerText = Math.floor(state.score).toLocaleString('ru-RU');
-            energyEl.innerText = Math.floor(state.energy);
-            energyFillEl.style.width = (state.energy / state.maxEnergy * 100) + '%';
-            localStorage.setItem('chinazes_score', state.score);
+        /* МОДАЛЬНОЕ ОКНО МАГАЗИНА */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75);
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+            justify-content: flex-end;
         }
-
-        // Обработка тапа (поддержка мультитача для телефона)
-        tapBtn.addEventListener('pointerdown', (e) => {
-            if (state.energy >= state.tapPower) {
-                state.score += state.tapPower;
-                state.energy -= state.tapPower;
-                
-                // Вибрация телефона при нажатии
-                if (tg.HapticFeedback) {
-                    tg.HapticFeedback.impactOccurred('medium');
-                }
-
-                showFloatingText(e.clientX, e.clientY, `+${state.tapPower}`);
-                updateUI();
-            }
-        });
-
-        // Анимация вылетающих цифр
-        function showFloatingText(x, y, text) {
-            const el = document.createElement('div');
-            el.className = 'floating-text';
-            el.innerText = text;
-            el.style.left = (x - 20) + 'px';
-            el.style.top = (y - 30) + 'px';
-            document.body.appendChild(el);
-            setTimeout(() => el.remove(), 800);
+        .modal.open { display: flex; }
+        .modal-content {
+            background: #1e271c;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+            padding: 20px;
+            max-height: 75vh;
+            overflow-y: auto;
+            border-top: 3px solid #6ab04c;
         }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .modal-title { font-size: 20px; font-weight: 900; }
+        .close-btn {
+            background: rgba(255,255,255,0.15);
+            border: none; color: #fff;
+width: 34px; height: 34px;
+border-radius: 50%; font-size: 18px; font-weight: bold;
+}
+.shop-item {
+background: rgba(255,255,255,0.08);
+border-radius: 16px;
+padding: 12px 15px;
+margin-bottom: 10px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border: 1px solid rgba(255,255,255,0.1);
+}
+.item-left { display: flex; align-items: center; gap: 12px; }
+.item-icon { font-size: 36px; }
+.item-name { font-weight: 800; font-size: 15px; }
+.item-desc { font-size: 12px; color: #a8e063; margin-top: 2px; }
+.item-lvl { font-size: 11px; color: #aaa; }
+.buy-btn {
+background: #ff9800;
+color: #000;
+border: none;
+padding: 10px 14px;
+border-radius: 12px;
+font-weight: 900;
+font-size: 13px;
+min-width: 85px;
+}
+.buy-btn:disabled {
+background: #555;
+color: #888;
+}
 
-        // Восстановление энергии и пассивный доход каждую секунду
-        setInterval(() => {
-            if (state.energy < state.maxEnergy) {
-                state.energy = Math.min(state.maxEnergy, state.energy + 2);
-            }
-            if (state.passiveIncome > 0) {
-                state.score += state.passiveIncome;
-            }
-            updateUI();
-        }, 1000);
 
-        updateUI();
-    </script>
-</body>
-</html>
+🏡
+🌳
+🪵🪵🪵🪵🪵🪵🪵🪵🪵🪵🪵🪵🪵🪵🪵🪵🪵🪵
+🧖‍♂️
+🚜
+🏊‍♂️
+👨‍🌾
+Хуторянин
+
+⚡ +0/сек
+Уровень Чиназеса
+0
+🍖
+Жарить (+1)
+
+🍺 Запас кваса
+100 / 100
+
+
+
+
+
+🚜 Прокачать хутор
+📢 Позвать братка
+
+🛒 Сельпо (Улучшения)
+✕
+
+
+
+const tg = window.Telegram.WebApp;
+tg.expand();
+tg.ready();
+if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+document.getElementById('username').innerText = tg.initDataUnsafe.user.first_name;
+}
+// Загрузка сохранения
+let save = JSON.parse(localStorage.getItem('chinazes_v2')) || {
+score: 0,
+energy: 100,
+upgrades: {
+fan: 0,      // Опахало (+клик)
+kvas: 0,     // Бочка кваса (+макс энергия)
+banya: 0,    // Банька (+пассив)
+tractor: 0,  // Синий трактор (+пассив)
+pool: 0      // Бассейн из покрышки (+пассив)
+}
+};
+const itemsConfig = [
+{ id: 'fan', name: 'Картонка-опахало', icon: '🪭', baseCost: 25, desc: '+1 к жарке за тап', type: 'tap', val: 1 },
+{ id: 'kvas', name: 'Бочка кваса', icon: '🛢️', baseCost: 50, desc: '+50 к запасу сил', type: 'energy', val: 50 },
+{ id: 'banya', name: 'Банька на дровах', icon: '🧖‍♂️', baseCost: 100, desc: '+2 чиназеса / сек', type: 'passive', val: 2, bgId: 'bg-banya' },
+{ id: 'tractor', name: 'Синий трактор', icon: '🚜', baseCost: 450, desc: '+10 чиназеса / сек', type: 'passive', val: 10, bgId: 'bg-tractor' },
+{ id: 'pool', name: 'Бассейн из покрышки', icon: '🏊‍♂️', baseCost: 1500, desc: '+35 чиназеса / сек', type: 'passive', val: 35, bgId: 'bg-pool' }
+];
+function getStats() {
+let tapPower = 1 + (save.upgrades.fan * 1);
+let maxEnergy = 100 + (save.upgrades.kvas * 50);
+let passive = (save.upgrades.banya * 2) + (save.upgrades.tractor * 10) + (save.upgrades.pool * 35);
+return { tapPower, maxEnergy, passive };
+}
+function getCost(item) {
+const lvl = save.upgrades[item.id];
+return Math.floor(item.baseCost * Math.pow(1.45, lvl));
+}
+function updateUI() {
+const stats = getStats();
+document.getElementById('score').innerText = Math.floor(save.score).toLocaleString('ru-RU');
+document.getElementById('energy').innerText = Math.floor(save.energy);
+document.getElementById('max-energy').innerText = stats.maxEnergy;
+document.getElementById('energy-bar').style.width = Math.min(100, (save.energy / stats.maxEnergy * 100)) + '%';
+document.getElementById('passive-display').innerText = stats.passive;
+document.getElementById('tap-power-display').innerText = stats.tapPower;
+// Показываем купленные постройки на фоне
+if (save.upgrades.banya > 0) document.getElementById('bg-banya').style.display = 'block';
+if (save.upgrades.tractor > 0) document.getElementById('bg-tractor').style.display = 'block';
+if (save.upgrades.pool > 0) document.getElementById('bg-pool').style.display = 'block';
+localStorage.setItem('chinazes_v2', JSON.stringify(save));
+}
+// НАДЕЖНАЯ ОБРАБОТКА НАЖАТИЙ (работает везде)
+const tapZone = document.getElementById('tap-zone');
+function handleTap(x, y) {
+const stats = getStats();
+if (save.energy >= stats.tapPower) {
+save.score += stats.tapPower;
+save.energy -= stats.tapPower;
+// Анимация нажатия
+tapZone.classList.add('pressed');
+setTimeout(() => tapZone.classList.remove('pressed'), 80);
+// Вибрация ТГ
+if (tg.HapticFeedback) {
+tg.HapticFeedback.impactOccurred('light');
+}
+spawnFloatingText(x, y, +${stats.tapPower});
+updateUI();
+} else {
+if (tg.HapticFeedback) {
+tg.HapticFeedback.notificationOccurred('error');
+}
+}
+}
+// Поддержка и тачскрина телефона (мультитач), и мышки на ПК
+tapZone.addEventListener('touchstart', (e) => {
+e.preventDefault(); // Блокируем зум и скролл при быстрых тапах
+for (let i = 0; i < e.changedTouches.length; i++) {
+const touch = e.changedTouches[i];
+handleTap(touch.clientX, touch.clientY);
+}
+}, { passive: false });
+tapZone.addEventListener('mousedown', (e) => {
+handleTap(e.clientX, e.clientY);
+});
+function spawnFloatingText(x, y, text) {
+const el = document.createElement('div');
+el.className = 'fly-num';
+el.innerText = text;
+el.style.left = (x - 20) + 'px';
+el.style.top = (y - 30) + 'px';
+document.body.appendChild(el);
+setTimeout(() => el.remove(), 750);
+}
+// МАГАЗИН
+function renderShop() {
+const list = document.getElementById('shop-list');
+list.innerHTML = '';
+itemsConfig.forEach(item => {
+const cost = getCost(item);
+const lvl = save.upgrades[item.id];
+const canBuy = save.score >= cost;
+const div = document.createElement('div');
+div.className = 'shop-item';
+div.innerHTML = <div class="item-left"> <div class="item-icon">${item.icon}</div> <div> <div class="item-name">${item.name} <span class="item-lvl">(Ур. ${lvl})</span></div> <div class="item-desc">${item.desc}</div> </div> </div> <button class="buy-btn" ${canBuy ? '' : 'disabled'} onclick="buyItem('${item.id}')"> 🍖 ${cost.toLocaleString('ru-RU')} </button>;
+list.appendChild(div);
+});
+}
+function buyItem(id) {
+const item = itemsConfig.find(i => i.id === id);
+const cost = getCost(item);
+if (save.score >= cost) {
+save.score -= cost;
+save.upgrades[id]++;
+if (item.type === 'energy') {
+save.energy += item.val; // Сразу доливаем квас при покупке бочки
+}
+if (tg.HapticFeedback) {
+tg.HapticFeedback.notificationOccurred('success');
+}
+updateUI();
+renderShop();
+}
+}
+function openShop() {
+renderShop();
+document.getElementById('shop-modal').classList.add('open');
+}
+function closeShop() {
+document.getElementById('shop-modal').classList.remove('open');
+}
+// Кнопка "Позвать братка" (открывает окно пересылки в ТГ)
+function shareGame() {
+const text = encodeURIComponent('Залетай ко мне на хутор жарить шашлык и ловить чиназес! 🍖🚜');
+const url = encodeURIComponent('t.me');
+tg.openTelegramLink(https://t.me{url}&text=${text});
+}
+// Тик каждую секунду (восстановление сил + пассивный доход)
+setInterval(() => {
+const stats = getStats();
+if (save.energy < stats.maxEnergy) {
+save.energy = Math.min(stats.maxEnergy, save.energy + 3);
+}
+if (stats.passive > 0) {
+save.score += stats.passive;
+}
+updateUI();
+if (document.getElementById('shop-modal').classList.contains('open')) {
+renderShop(); // Обновляем доступность кнопок в магазине в реальном времени
+}
+}, 1000);
+updateUI();
